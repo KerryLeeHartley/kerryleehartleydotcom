@@ -4,8 +4,9 @@
 export const BBSK_KIT_URL =
   'https://dune-foxglove-be6.notion.site/Buy-a-Business-Starter-Kit-3fd51ec6a27381648c99fd2298a0c481'
 
-// Placeholder until the Resend kit email is set up. While empty, the signup form shows a preview notice.
-export const EMAIL_FORM_ENDPOINT = process.env.NEXT_PUBLIC_EMAIL_FORM_ENDPOINT ?? ''
+// Where the kit signup form posts. Saves the email to Supabase (table bbsk_signups).
+// Override with NEXT_PUBLIC_EMAIL_FORM_ENDPOINT when the Resend kit email is added.
+export const EMAIL_FORM_ENDPOINT = process.env.NEXT_PUBLIC_EMAIL_FORM_ENDPOINT || '/api/bbsk-signup'
 
 // Plain Muse link (no referral code, so the page makes no earning claim). Empty string hides the Muse strip.
 export const MUSE_INVITE_LINK = 'https://muse.ai/join'

@@ -1,37 +1,61 @@
 'use client'
 
 import { useState } from 'react'
-import { EMAIL_FORM_ENDPOINT } from '@/lib/bbsk-shared'
+import { BBSK_KIT_URL, EMAIL_FORM_ENDPOINT } from '@/lib/bbsk-shared'
 
-type Status = 'idle' | 'sending' | 'done' | 'preview' | 'error'
+type Status = 'idle' | 'sending' | 'done' | 'error'
 
 // Kit signup. The "Get the free kit" buttons on the page scroll here (id="kit").
-// Until EMAIL_FORM_ENDPOINT is set (Resend setup), submitting only shows a preview notice.
+// The email is saved to Supabase through /api/bbsk-signup. Until the Resend kit email
+// is set up, the visitor gets the kit link on screen right after signing up.
 export default function KitSignup() {
   const [email, setEmail] = useState('')
+  const [company, setCompany] = useState('') // honeypot, stays empty for real people
   const [status, setStatus] = useState<Status>('idle')
+  const [message, setMessage] = useState('')
+  const [kitUrl, setKitUrl] = useState(BBSK_KIT_URL)
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault()
-    if (!EMAIL_FORM_ENDPOINT) {
-      setStatus('preview')
-      return
-    }
     setStatus('sending')
+    setMessage('')
     try {
       const res = await fetch(EMAIL_FORM_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, source: 'buy-a-business' }),
+        body: JSON.stringify({ email, company, source: 'buy-a-business' }),
       })
-      setStatus(res.ok ? 'done' : 'error')
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) {
+        setStatus('error')
+        setMessage(data?.error || 'Something went wrong. Please try again in a minute.')
+        return
+      }
+      if (data?.kitUrl) setKitUrl(data.kitUrl)
+      setStatus('done')
+      if (typeof window !== 'undefined' && (window as any).gtag) {
+        ;(window as any).gtag('event', 'kit_signup', { event_category: 'Conversion', event_label: 'Buy a Business Starter Kit' })
+      }
     } catch {
       setStatus('error')
+      setMessage('Something went wrong. Please try again in a minute.')
     }
   }
 
+  if (status === 'done') {
+    return (
+      <div className="mx-auto max-w-xl text-center" role="status">
+        <p className="text-2xl font-extrabold">You are in.</p>
+        <p className="mt-2 text-xl leading-relaxed">Your kit is ready. Open it, then duplicate it into your own Notion.</p>
+        <a href={kitUrl} target="_blank" rel="noopener noreferrer" className="bbsk-btn mt-6">
+          Open the kit
+        </a>
+      </div>
+    )
+  }
+
   return (
-    <form onSubmit={onSubmit} className="mx-auto mt-8 max-w-xl" noValidate={false}>
+    <form onSubmit={onSubmit} className="mx-auto max-w-xl">
       <label htmlFor="bbsk-email" className="mb-2 block text-lg font-semibold">
         Your email
       </label>
@@ -50,10 +74,13 @@ export default function KitSignup() {
           {status === 'sending' ? 'Sending...' : 'Get the free kit'}
         </button>
       </div>
+      {/* Honeypot: hidden from people and screen readers */}
+      <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', height: 0, overflow: 'hidden' }}>
+        <label htmlFor="bbsk-company">Company</label>
+        <input id="bbsk-company" type="text" tabIndex={-1} autoComplete="off" value={company} onChange={(e) => setCompany(e.target.value)} />
+      </div>
       <p className="mt-4 text-lg" role="status">
-        {status === 'done' && 'Check your email. The kit link is on its way.'}
-        {status === 'error' && 'Something went wrong. Please try again in a minute.'}
-        {status === 'preview' && 'Preview only: the signup is not connected yet, so nothing was sent.'}
+        {status === 'error' && message}
       </p>
     </form>
   )
