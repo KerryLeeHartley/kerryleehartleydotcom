@@ -1,0 +1,113 @@
+/* Sunset theme for the Buy a Business Starter Kit.
+   Everything lives under .bbsk so nothing leaks into the rest of the site.
+   To retune the look after launch, change the variables below. */
+
+.bbsk {
+  --bbsk-orange: #f97316;
+  --bbsk-coral: #ef4444;
+  --bbsk-plum: #4a1243;
+  --bbsk-night: #2a0a2e;
+  --bbsk-gold: #f5b301;
+  --bbsk-cream: #fdf6ec;
+  --bbsk-ink: #2a0f2e;
+  background: var(--bbsk-cream);
+  color: var(--bbsk-ink);
+  /* One clear step up from the first preview: this page is read and tapped on phones. */
+  font-size: 1.1875rem;
+  line-height: 1.7;
+}
+
+.bbsk .bbsk-hero {
+  background: linear-gradient(160deg, var(--bbsk-orange) 0%, var(--bbsk-coral) 38%, var(--bbsk-plum) 78%, var(--bbsk-night) 100%);
+  color: #fff;
+}
+
+.bbsk .bbsk-card {
+  background: #fff;
+  border: 1px solid rgba(74, 18, 67, 0.12);
+  border-radius: 1.25rem;
+  box-shadow: 0 8px 24px rgba(74, 18, 67, 0.08);
+}
+
+.bbsk .bbsk-btn {
+  display: inline-block;
+  background: var(--bbsk-gold);
+  color: var(--bbsk-night);
+  font-weight: 700;
+  font-size: 1.3125rem;
+  line-height: 1.2;
+  min-height: 3.75rem;
+  padding: 1.05rem 2.25rem;
+  text-align: center;
+  border-radius: 9999px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.bbsk .bbsk-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+.bbsk .bbsk-eyebrow {
+  color: var(--bbsk-coral);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.bbsk .bbsk-link {
+  color: var(--bbsk-plum);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.bbsk .bbsk-link:hover {
+  color: var(--bbsk-coral);
+}
+
+.bbsk .bbsk-btn-outline {
+  background: transparent;
+  color: #fff;
+  border: 2px solid #fff;
+}
+
+/* Lesson progress slider: big enough to tap and drag on a phone */
+.bbsk .bbsk-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2.25rem;
+  background: transparent;
+  cursor: pointer;
+}
+.bbsk .bbsk-range::-webkit-slider-runnable-track {
+  height: 0.75rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.3);
+}
+.bbsk .bbsk-range::-moz-range-track {
+  height: 0.75rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.3);
+}
+.bbsk .bbsk-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 1.75rem;
+  width: 1.75rem;
+  margin-top: -0.5rem;
+  border-radius: 9999px;
+  background: var(--bbsk-gold);
+  border: 3px solid #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+.bbsk .bbsk-range::-moz-range-thumb {
+  height: 1.5rem;
+  width: 1.5rem;
+  border-radius: 9999px;
+  background: var(--bbsk-gold);
+  border: 3px solid #fff;
+}
+.bbsk .bbsk-range:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+  border-radius: 9999px;
+}

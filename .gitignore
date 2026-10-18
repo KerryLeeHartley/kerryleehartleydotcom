@@ -8,3 +8,7 @@ node_modules/
 # BBSK audio bundle (transport only, lives in Sanity)
 content/bbsk-bundle/*.mp3
 env.local
+
+# Sanity Studio build output
+dist/
+.sanity/
