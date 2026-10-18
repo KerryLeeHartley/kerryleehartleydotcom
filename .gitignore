@@ -4,3 +4,7 @@ node_modules/
 *.tsbuildinfo
 .DS_Store
 
+
+# BBSK audio bundle (transport only, lives in Sanity)
+content/bbsk-bundle/*.mp3
+env.local
