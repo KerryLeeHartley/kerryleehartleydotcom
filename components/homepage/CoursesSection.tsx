@@ -10,8 +10,7 @@ export default function CoursesSection() {
     <section className="bg-zinc-950 py-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="mb-16 text-center">
-          <h2 className="mb-6 text-5xl font-bold tracking-tight text-white md:text-6xl">Courses</h2>
-          <p className="text-lg text-gray-400">Free courses from my own work. Pick one and start.</p>
+          <h2 className="text-5xl font-bold tracking-tight text-white md:text-6xl">Courses</h2>
         </div>
 
         <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-2">
