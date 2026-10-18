@@ -30,10 +30,13 @@ export async function POST(request: Request) {
   const { error } = await supabase.from('bbsk_signups').insert([{ email, source }])
 
   // 23505 = this email is already on the list. That is fine, they still get the kit.
+  // Any other failure (table missing, database down) is logged, and the visitor still gets the kit.
+  // A visitor should never be blocked from a free kit because of a database problem.
+  let saved = true
   if (error && error.code !== '23505') {
+    saved = false
     console.error('bbsk-signup insert failed:', error.code, error.message)
-    return NextResponse.json({ error: 'Something went wrong. Please try again in a minute.' }, { status: 500 })
   }
 
-  return NextResponse.json({ ok: true, kitUrl: BBSK_KIT_URL })
+  return NextResponse.json({ ok: true, saved, kitUrl: BBSK_KIT_URL })
 }
