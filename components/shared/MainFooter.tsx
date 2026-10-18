@@ -106,15 +106,6 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="/buy-a-business"
-                  onClick={() => trackFooterClick('Free Business Buyer Kit')}
-                  className="hover:text-white transition-colors"
-                >
-                  Free Business Buyer Kit
-                </a>
-              </li>
-              <li>
-                <a
                   href="/contact"
                   onClick={() => trackFooterClick('Contact')}
                   className="hover:text-white transition-colors"
