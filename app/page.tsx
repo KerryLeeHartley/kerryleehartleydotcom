@@ -14,6 +14,7 @@ import MainFooter from '@/components/shared/MainFooter'
 import HeroSection from '@/components/homepage/HeroSection'
 import FourPillars from '@/components/homepage/FourPillars'
 import JourneyPreview from '@/components/homepage/JourneyPreview'
+import CoursesSection from '@/components/homepage/CoursesSection'
 import ContactCTA from '@/components/homepage/ContactCTA'
 import ScrollTracker from '@/components/apply/ScrollTracker'
 
@@ -42,6 +43,9 @@ export default function HomePage() {
 
       {/* Four Pillars - Main Gateway */}
       <FourPillars />
+
+      {/* Courses - one card per course */}
+      <CoursesSection />
 
       {/* Journey Preview - Timeline */}
       <JourneyPreview />

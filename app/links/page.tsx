@@ -365,6 +365,17 @@ export default function LinksPage() {
           <div className="relative space-y-2">
             {[
               {
+                id: "buy-a-business",
+                title: "Buy a Business Starter Kit",
+                subtitle: "Free course: 15 short audio lessons plus a deal tracker kit",
+                tags: "Find • Check • Track",
+                icon: Briefcase,
+                color: "from-[#F97316] to-[#D4AF37]",
+                url: "/buy-a-business",
+                cta: "Start the Free Course",
+                isExternal: false,
+              },
+              {
                 id: "courses",
                 title: "Decoding Your 20s",
                 subtitle: "Khan Academy for Life Skills",

@@ -130,7 +130,15 @@ export default function Navigation() {
                 Stories
               </Link>
 
-              <Link 
+              <Link
+                href="/courses"
+                onClick={() => trackNavClick('Courses')}
+                className="text-white hover:text-gray-300 transition-colors duration-300 text-sm uppercase tracking-wider"
+              >
+                Courses
+              </Link>
+
+              <Link
                 href="/impact"
                 onClick={() => trackNavClick('Impact')}
                 className="text-white hover:text-gray-300 transition-colors duration-300 text-sm uppercase tracking-wider"
@@ -263,7 +271,18 @@ export default function Navigation() {
                   Stories
                 </Link>
 
-                <Link 
+                <Link
+                  href="/courses"
+                  onClick={() => {
+                    setMobileMenuOpen(false)
+                    trackNavClick('Courses', true)
+                  }}
+                  className="text-white text-2xl uppercase tracking-wider hover:text-gray-400 transition-colors"
+                >
+                  Courses
+                </Link>
+
+                <Link
                   href="/impact"
                   onClick={() => {
                     setMobileMenuOpen(false)
