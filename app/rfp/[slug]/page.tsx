@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Navigation from '@/components/shared/Navigation'
 import MainFooter from '@/components/shared/MainFooter'
+import TallyForm from '@/components/rfp/TallyForm'
+import { tallyEmbedUrl } from '@/lib/tally'
 import { getRfpPage, getRfpSlugs } from '@/lib/sanity/rfp'
 
 export const revalidate = 60
@@ -22,12 +24,15 @@ export default async function RfpRoute({ params }: Props) {
   const page = await getRfpPage((await params).slug)
   if (!page) notFound()
 
+  // Tally links are embedded on the page, and the top button scrolls down to the form.
+  const embedUrl = page.formUrl ? tallyEmbedUrl(page.formUrl) : null
+
   const button =
     page.formUrl && page.formButtonLabel ? (
       <a
-        href={page.formUrl}
-        target="_blank"
-        rel="noopener noreferrer"
+        href={embedUrl ? '#proposal-form' : page.formUrl}
+        target={embedUrl ? undefined : '_blank'}
+        rel={embedUrl ? undefined : 'noopener noreferrer'}
         className="inline-block w-full rounded-full bg-luxury-gold px-8 py-4 text-center text-lg font-bold text-black transition hover:brightness-105 sm:w-auto"
       >
         {page.formButtonLabel}
@@ -70,7 +75,18 @@ export default async function RfpRoute({ params }: Props) {
         {(page.deadlineNote || button) && (
           <div className="mt-14 rounded-3xl bg-neutral-100 p-8">
             {page.deadlineNote && <p className="font-semibold">{page.deadlineNote}</p>}
-            {button && <div className="mt-6">{button}</div>}
+            {!embedUrl && button && <div className="mt-6">{button}</div>}
+          </div>
+        )}
+
+        {embedUrl && (
+          <div id="proposal-form" className="mt-10 scroll-mt-24">
+            <TallyForm src={embedUrl} title={page.formButtonLabel || page.title} />
+            {page.formButtonLabel && (
+              <a href={page.formUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-base underline underline-offset-4">
+                {page.formButtonLabel} (opens in a new tab)
+              </a>
+            )}
           </div>
         )}
       </main>
